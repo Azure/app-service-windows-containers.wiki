@@ -1,0 +1,5 @@
+Check out Windows Container Support on Azure App Service.
+
+[Announcement Blog Post](https://azure.microsoft.com/blog/announcing-the-public-preview-of-windows-container-support-in-azure-app-service/) 
+[App Service Team Blog](https://blogs.msdn.microsoft.com/appserviceteam/2018/08/08/windows-containers-on-azure-app-service-public-preview/) 
+[Quickstart documentation](https://aka.ms/appsvcwindowscontainersquickstart)
