@@ -1,1 +1,1 @@
-Welcome to the app-service-windows-containers wiki!
+This wiki serves as a quick reference home for Windows Containers on Azure App Service as the feature progresses through the public preview.  Here you will find sample container recipes and frequently asked questions.
