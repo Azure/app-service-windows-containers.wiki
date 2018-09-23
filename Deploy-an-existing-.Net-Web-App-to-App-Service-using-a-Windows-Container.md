@@ -11,14 +11,18 @@ Add Docker Support to existing project
 
 3. Visual Studio will have created a new docker-compose project and added a [Dockerfile](https://docs.microsoft.com/virtualization/windowscontainers/manage-docker/manage-windows-dockerfile) to the Web Forms Project.  Open the **Dockerfile**:
 
-`FROM microsoft/aspnet:4.7.1-windowsservercore-1709`
-`ARG source`
-`WORKDIR /inetpub/wwwroot`
-`COPY ${source:-obj/Docker/publish} .`
+```Dockerfile
+FROM microsoft/aspnet:4.7.1-windowsservercore-1709
+ARG source
+WORKDIR /inetpub/wwwroot
+COPY ${source:-obj/Docker/publish} .
+```
 
 4. Change the **FROM** argument in the Dockerfile to point to a Windows Server 2016 Core base image from the [Long Term Servicing Channel](https://docs.microsoft.com/en-us/windows-server/get-started/semi-annual-channel-overview#long-term-servicing-channel-ltsc).  Should you wish to publish a .Net Core application in a Windows Container, use a Windows Server 2016 Nano base image from the Long Term Servicing Channel.  We cache certain images as listed in the announcement blog post to enable faster container deployment, for example here specify **microsoft/aspnet:4.7.2-windowsservercore-ltsc2016**:
 
-`FROM microsoft/aspnet:4.7.2-windowsservercore-ltsc2016`
+```Dockerfile
+FROM microsoft/aspnet:4.7.2-windowsservercore-ltsc2016`
+```
 
 5. **Build** the project.
 6. Select the Web Application and right click **Publish**.
