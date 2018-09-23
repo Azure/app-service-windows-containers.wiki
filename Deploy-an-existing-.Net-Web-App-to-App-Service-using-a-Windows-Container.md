@@ -27,9 +27,10 @@ FROM microsoft/aspnet:4.7.2-windowsservercore-ltsc2016`
 5. **Build** the project.
 6. Select the Web Application and right click **Publish**.
 7.As we are publishing the application in a container we need to publish to a Container Registry.  Visual Studio 2017 enables the publishing of containers to an Azure Container Registry, a private registry or Docker Hub.  In this example we’re going to publish to Docker Hub, so select **Container Registry**, then choose **Docker Hub** and click **Publish**:
-
+![Publish in Visual Studio](https://msdnshared.blob.core.windows.net/media/2018/08/publish-466x350.png)
 8. When prompted enter your **Docker Hub account username and password** and click **Save**
-Once published take a note of the container image name and tag from the Output window. Output of Publish Operation
+Once published take a note of the container image name and tag from the Output window. 
+![Output of Publish Operation](https://msdnshared.blob.core.windows.net/media/2018/08/publishoutput-1024x137.png)
 10. Go to the **[Azure portal]**(https://portal.azure.com) and sign in with your Azure subscription credentials
 11. Choose to **Create a resource** in the upper left-hand corner of the Azure portal.
 12. In the search box above the list of Azure Marketplace resources, search for and select **Web App for Containers**.
@@ -44,5 +45,6 @@ Create Windows Container App Service Plan
 16. Click **Create** and wait for Azure to create the required resources, you will be notified when the operation completes.  Click **Go to** resource in the notification box.
 
 17. In the application overview click **Browse**, you will see a page showing the container is starting up
-
+![Web App Starting](https://msdnshared.blob.core.windows.net/media/2018/08/app-starting-new-300x192.png)
 18. **Refresh** the page after a few minutes and you will see your ASP.Net Web Forms application running!
+![Running web app](https://msdnshared.blob.core.windows.net/media/2018/08/Helloworldsite-300x233.png)
