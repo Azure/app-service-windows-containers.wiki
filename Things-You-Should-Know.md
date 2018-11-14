@@ -23,7 +23,7 @@
 
 ## Best Practices
 
-* [Do not install components using Win RM PowerShell Session as they will not persist](#do not-install-components-using-win-rm-powershell-session-as-they-will-not-persist)
+* [Do not install components using Win RM PowerShell Session as they will not persist](#do-not-install-components-using-win-rm-powershell-session-as-they-will-not-persist)
 * [You should not have SSL support within your container](#you-should-not-have-ssl-support-within-your-container)
 * [You can only expose one port to the outside world](#you-can-only-expose-one-port-to-the-outside-world)
 
