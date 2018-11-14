@@ -1,7 +1,7 @@
 # General Information
 
-* [If a feature is disabled in the portal then it is not enabled for Windows Containers based apps](#if-a-feature-is-disabled-in-the-portal-then-it-is-not-enabled-for-windows-containers-based-apps)
-* [If you don't see a feature you want then you can request the feature](#if-you-don't-see-a-feature-you-want-then-you-can-request-the-feature)
+* [If a feature is disabled in the portal then it is not enabled for Windows Containers based apps](#if-a-feature-is-disabled-in-the-portal-then-it-is-not-enabled-for-windows-container-base-apps)
+* [If you don't see a feature you want then you can request the feature](#if-you-do-not-see-a-feature-you-want-then-you-can-request-the-feature)
 
 ## Deployment
 
@@ -29,21 +29,21 @@
 
 ## General Information
 
-###If a feature is disabled in the portal then it is not enabled for Windows Container base Apps
+### If a feature is disabled in the portal then it is not enabled for Windows Container base Apps
 
 Azure App Service has a rich feature-set, but not all of those features are currently available for apps deployed in Windows Containers. We're working on adding new features all the time, and once new features are added, they'll be enabled on the menu in the Azure portal. If the menu item for a particular feature is disabled (greyed out) in the menu for your Windows Container based apps, it's simply because we haven't enabled that feature yet.
 
-###If you don't see a feature you want then you can request the feature
+### If you do not see a feature you want then you can request the feature
 
 If you want a feature that isn't currently available, please feel free to request the feature in our [Web Apps Feedback forum](http://aka.ms/webapps-uservoice). Please make sure to put "[Windows Container]" in the title so that we'll know it applies to Windows Container support.
 
 ## Deployment
 
-###If you change your Docker container then it may take a few minutes for it to take effect
+### If you change your Docker container then it may take a few minutes for it to take effect
 
 If you change your Docker container settings to point to a new container and then click Save, it may take a minute or so before you'll see the new container when you browse to your site. While the new container is being pulled and started, we will continue to serve requests to your site using the old container. Only when the new container is started and ready to receive requests will we start sending requests to it.
 
-###Container images are stored on disk unless a worker change happens
+### Container images are stored on disk unless a worker change happens
 
 The first time you use a custom Docker image, we will do a "docker pull" and pull all layers. These layers are stored on disk just as if you were using Docker on-premises. When we do a "docker pull" after a site restart, we will only pull layers that have changed. If there have been no changes, we will simply use existing layers on the local disk.
 
