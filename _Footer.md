@@ -8,6 +8,15 @@
 [Deploy an existing .Net Web App to App Service using a Windows Container](Deploy-an-existing-.Net-Web-App-to-App-Service-using-a-Windows-Container)
 
 ***
+##Recipes
+
+[.Net 2.0 Application connecting to an Access Database]()
+
+[.Net Application using a custom culture]()
+
+[.Net Application using a custom font]()
+
+***
 
 **Check out Windows Container Support on Azure App Service.**
 
