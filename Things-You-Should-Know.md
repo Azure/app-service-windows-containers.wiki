@@ -1,31 +1,31 @@
 ## General Information
 
-* [If a feature is disabled in the portal, it's not enabled for Windows Containers based apps](#If-a-feature-is-disabled-in-the-portal,-it's-not-enabled-for-Windows-Containers-based-apps)
-* [If you don't see a feature you want, you can request the feature](#If-you-don't-see-a-feature-you-want,-you-can-request-the-feature)
+* [If a feature is disabled in the portal, it's not enabled for Windows Containers based apps](#if-a-feature-is-disabled-in-the-portal,-it's-not-enabled-for-windows-containers-based-apps)
+* [If you don't see a feature you want, you can request the feature](#if-you-don't-see-a-feature-you-want,-you-can-request-the-feature)
 
 ## Deployment
 
-* [If you change your Docker container, it may take a few minutes for it to take effect](#If-you-change-your-Docker-container,-it-may-take-a-few-minutes-for-it-to-take-effect)
-* [Container images are stored on disk unless a worker change happens](#Container-images-are-stored-on-disk-unless-a-worker-change-happens)
+* [If you change your Docker container, it may take a few minutes for it to take effect](#if-you-change-your-docker-container,-it-may-take-a-few-minutes-for-it-to-take-effect)
+* [Container images are stored on disk unless a worker change happens](#container-images-are-stored-on-disk-unless-a-worker-change-happens)
 
 ## Configuration
 
-* [You can enable and disable storage persistence with an app setting](#You-can-enable-and-disable-storage-persistence-with-an-app-setting)
-* [App Settings are injected into your app as environment variables at runtime](#App-Settings-are-injected-into-your-app-as-environment-variables-at-runtime)
-* [All containers have 2GB Ram assigned by default but you can configure this setting](#All-containers-have-2GB-Ram-assigned-by-default-but-you-can-configure-this-setting)
+* [You can enable and disable storage persistence with an app setting](#you-can-enable-and-disable-storage-persistence-with-an-app-setting)
+* [App Settings are injected into your app as environment variables at runtime](#app-settings-are-injected-into-your-app-as-environment-variables-at-runtime)
+* [All containers have 2GB Ram assigned by default but you can configure this setting](#all-containers-have-2gb-ram-assigned-by-default-but-you-can-configure-this-setting)
 
 ## Troubleshooting
 
-* [If your site doesn't start, check the Docker log](#If-your-site-doesn't-start,-check-the-Docker-log)
-* [You can discover and download the latest Docker logs using Kudu](#You-can-discover-and-download-the-latest-Docker-logs-using-Kudu)
-* [You can view the most recent entries in your Docker log in the Azure Portal](#You-can-view-the-most-recent-entries-in-your-Docker-log-in-the-Azure-Portal)
-* [Your container must respond to an HTTP ping](#Your-container-must-respond-to-an-HTTP-ping)
+* [If your site doesn't start, check the Docker log](#if-your-site-doesn't-start,-check-the-docker-log)
+* [You can discover and download the latest Docker logs using Kudu](#you-can-discover-and-download-the-latest-docker-logs-using-kudu)
+* [You can view the most recent entries in your Docker log in the Azure Portal](#you-can-view-the-most-recent-entries-in-your-docker-log-in-the-azure-portal)
+* [Your container must respond to an HTTP ping](#your-container-must-respond-to-an-http-ping)
 
 ## Best Practices
 
-* [Don't install components using Win RM Powershell Session as they won't persist](#Don't-install-components-using-Win-RM-Powershell-Session-as-they-won't-persist)
-* [You should not have SSL support within your container](#You-should-not-have-SSL-support-within-your-container)
-* [You can only expose one port to the outside world](#You-can-only-expose-one-port-to-the-outside-world)
+* [Don't install components using Win RM PowerShell Session as they won't persist](#don't-install-components-using-win-rm-powershell-session-as-they-won't-persist)
+* [You should not have SSL support within your container](#you-should-not-have-ssl-support-within-your-container)
+* [You can only expose one port to the outside world](#you-can-only-expose-one-port-to-the-outside-world)
 
 ### General Information
 
@@ -120,7 +120,7 @@ As I've already said, we will wait a certain amount of time for your container t
 
 ###Best Practices
 
-####Don't install components using Win RM Powershell Session as they won't persist
+####Don't install components using Win RM PowerShell Session as they won't persist
 
 You can connect, via PowerShell, to your app container using Win-RM and install components. However, when your site is restarted, anything that you install will be gone. Why is that? That's the way Docker works. When your site starts, we run your Docker image and create a Docker container. Your app runs inside of that container, and the file system contains only what is in the Docker image. If your Docker image doesn't install a particular component, it won't be there when your container starts.
 
