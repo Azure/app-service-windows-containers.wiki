@@ -73,7 +73,7 @@ By default all Windows Containers deployed in Azure App Service are limited to 2
 
 ## Troubleshooting
 
-### If your site doesn't start then check the Docker log
+### If your site does not start then check the Docker log
 
 We log useful information into the Docker log that can help you troubleshoot your site when it doesn't start or if it's restarting. We log a lot more than you might be used to seeing in a Docker log, and we will continue to work on making this logging more useful.
 
