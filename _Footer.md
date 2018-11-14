@@ -1,6 +1,9 @@
 [Home](Home)
 
 ***
+[Frequently Asked Questions](FAQ)
+
+***
 
 **Check out Windows Container Support on Azure App Service.**
 
