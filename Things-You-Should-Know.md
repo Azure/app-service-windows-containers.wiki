@@ -126,11 +126,11 @@ You can connect, via PowerShell, to your app container using Win-RM and install 
 
 If you want to install a particular component, make sure that you do it in a Dockerfile so that the component is included in your Docker image. See [this documentation](https://docs.microsoft.com/azure/app-service/app-service-web-get-started-windows-container) for full information on how to do that.
 
-####You should not have SSL support within your container
+### You should not have SSL support within your container
 
 We terminate SSL at the front-ends. That means that SSL requests never get to your Web App. That's good news for you because it means that you don't need to (and should not) implement any support for SSL into your app. Also as stated above, it's important to understand that the front-ends where SSL is terminated are inside of our Azure data centers. If you use SSL with your site, your traffic across the Internet will always be safely encrypted.
 
-####You can only expose one port to the outside world
+### You can only expose one port to the outside world
 
 Web App for Containers currently allows you to expose only one port to the outside world. That means that your container can only listen for HTTP requests on a single port. Some apps need multiple ports. For example, you might have one port that is used for requests into the app and a separate port that is used for a dashboard or admin portal. As of today, that configuration isn't possible in Web App for Containers.
 
