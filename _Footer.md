@@ -10,11 +10,11 @@
 ***
 ## Recipes
 
-[.Net 2.0 Application connecting to an Access Database]()
+[.Net Application connecting to an Access Database](https://github.com/Azure/app-service-windows-containers/tree/master/Recipes/Access-DB-sample)
 
-[.Net Application using a custom culture]()
+[.Net Application using a custom culture (or any MSI/EXE)](https://github.com/Azure/app-service-windows-containers/tree/master/Recipes/Custom-culture)
 
-[.Net Application using a custom font]()
+[.Net Application using a custom font](https://github.com/Azure/app-service-windows-containers/tree/master/Recipes/Custom-fonts)
 
 ***
 
