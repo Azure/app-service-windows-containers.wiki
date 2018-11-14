@@ -1,11 +1,11 @@
 # General Information
 
-* [If a feature is disabled in the portal, it's not enabled for Windows Containers based apps](#if-a-feature-is-disabled-in-the-portal,-it's-not-enabled-for-windows-containers-based-apps)
-* [If you don't see a feature you want, you can request the feature](#if-you-don't-see-a-feature-you-want,-you-can-request-the-feature)
+* [If a feature is disabled in the portal then it is not enabled for Windows Containers based apps](#if-a-feature-is-disabled-in-the-portal-then-it-is-not-enabled-for-windows-containers-based-apps)
+* [If you don't see a feature you want then you can request the feature](#if-you-don't-see-a-feature-you-want-then-you-can-request-the-feature)
 
 ## Deployment
 
-* [If you change your Docker container, it may take a few minutes for it to take effect](#if-you-change-your-docker-container,-it-may-take-a-few-minutes-for-it-to-take-effect)
+* [If you change your Docker container, it may take a few minutes for it to take effect](#if-you-change-your-docker-container-then-it-may-take-a-few-minutes-for-it-to-take-effect)
 * [Container images are stored on disk unless a worker change happens](#container-images-are-stored-on-disk-unless-a-worker-change-happens)
 
 ## Configuration
@@ -16,30 +16,30 @@
 
 ## Troubleshooting
 
-* [If your site doesn't start, check the Docker log](#if-your-site-doesn't-start,-check-the-docker-log)
+* [If your site does not start-then-check the Docker log](#if-your-site-does-not-start-then-check-the-docker-log)
 * [You can discover and download the latest Docker logs using Kudu](#you-can-discover-and-download-the-latest-docker-logs-using-kudu)
 * [You can view the most recent entries in your Docker log in the Azure Portal](#you-can-view-the-most-recent-entries-in-your-docker-log-in-the-azure-portal)
 * [Your container must respond to an HTTP ping](#your-container-must-respond-to-an-http-ping)
 
 ## Best Practices
 
-* [Don't install components using Win RM PowerShell Session as they won't persist](#don't-install-components-using-win-rm-powershell-session-as-they-won't-persist)
+* [Do not install components using Win RM PowerShell Session as they won't persist](#do not-install-components-using-win-rm-powershell-session-as-they-won't-persist)
 * [You should not have SSL support within your container](#you-should-not-have-ssl-support-within-your-container)
 * [You can only expose one port to the outside world](#you-can-only-expose-one-port-to-the-outside-world)
 
 ## General Information
 
-### If a feature is disabled in the portal, it's not enabled for Windows Container base Apps
+### If a feature is disabled in the portal then it is not enabled for Windows Container base Apps
 
 Azure App Service has a rich feature-set, but not all of those features are currently available for apps deployed in Windows Containers. We're working on adding new features all the time, and once new features are added, they'll be enabled on the menu in the Azure portal. If the menu item for a particular feature is disabled (greyed out) in the menu for your Windows Container based apps, it's simply because we haven't enabled that feature yet.
 
-### If you don't see a feature you want, you can request the feature
+### If you don't see a feature you want then you can request the feature
 
 If you want a feature that isn't currently available, please feel free to request the feature in our [Web Apps Feedback forum](http://aka.ms/webapps-uservoice). Please make sure to put "[Windows Container]" in the title so that we'll know it applies to Windows Container support.
 
 ## Deployment
 
-### If you change your Docker container, it may take a few minutes for it to take effect
+### If you change your Docker container then it may take a few minutes for it to take effect
 
 If you change your Docker container settings to point to a new container and then click Save, it may take a minute or so before you'll see the new container when you browse to your site. While the new container is being pulled and started, we will continue to serve requests to your site using the old container. Only when the new container is started and ready to receive requests will we start sending requests to it.
 
@@ -73,7 +73,7 @@ By default all Windows Containers deployed in Azure App Service are limited to 2
 
 ## Troubleshooting
 
-### If your site doesn't start, check the Docker log
+### If your site doesn't start then check the Docker log
 
 We log useful information into the Docker log that can help you troubleshoot your site when it doesn't start or if it's restarting. We log a lot more than you might be used to seeing in a Docker log, and we will continue to work on making this logging more useful.
 
@@ -120,7 +120,7 @@ As I've already said, we will wait a certain amount of time for your container t
 
 ## Best Practices
 
-### Don't install components using Win RM PowerShell Session as they won't persist
+### Don not install components using Win RM PowerShell Session as they won't persist
 
 You can connect, via PowerShell, to your app container using Win-RM and install components. However, when your site is restarted, anything that you install will be gone. Why is that? That's the way Docker works. When your site starts, we run your Docker image and create a Docker container. Your app runs inside of that container, and the file system contains only what is in the Docker image. If your Docker image doesn't install a particular component, it won't be there when your container starts.
 
