@@ -120,7 +120,7 @@ As I've already said, we will wait a certain amount of time for your container t
 
 ## Best Practices
 
-### Don not install components using Win RM PowerShell Session as they will not persist
+### Do not install components using Win RM PowerShell Session as they will not persist
 
 You can connect, via PowerShell, to your app container using Win-RM and install components. However, when your site is restarted, anything that you install will be gone. Why is that? That's the way Docker works. When your site starts, we run your Docker image and create a Docker container. Your app runs inside of that container, and the file system contains only what is in the Docker image. If your Docker image doesn't install a particular component, it won't be there when your container starts.
 
