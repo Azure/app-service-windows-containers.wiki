@@ -1,31 +1,31 @@
 ## General Information
 
-* [If a feature is disabled in the portal, it's not enabled for Windows Containers based apps](If-a-feature-is-disabled-in-the-portal,-it's-not-enabled-for-Windows-Containers-based-apps)
-* [If you don't see a feature you want, you can request the feature](If-you-don't-see-a-feature-you-want,-you-can-request-the-feature)
+* [If a feature is disabled in the portal, it's not enabled for Windows Containers based apps](#If-a-feature-is-disabled-in-the-portal,-it's-not-enabled-for-Windows-Containers-based-apps)
+* [If you don't see a feature you want, you can request the feature](#If-you-don't-see-a-feature-you-want,-you-can-request-the-feature)
 
 ## Deployment
 
-* [If you change your Docker container, it may take a few minutes for it to take effect](If-you-change-your-Docker-container,-it-may-take-a-few-minutes-for-it-to-take-effect)
-* [Container images are stored on disk unless a worker change happens](Container-images-are-stored-on-disk-unless-a-worker-change-happens)
+* [If you change your Docker container, it may take a few minutes for it to take effect](#If-you-change-your-Docker-container,-it-may-take-a-few-minutes-for-it-to-take-effect)
+* [Container images are stored on disk unless a worker change happens](#Container-images-are-stored-on-disk-unless-a-worker-change-happens)
 
 ## Configuration
 
-* [You can enable and disable storage persistence with an app setting](You-can-enable-and-disable-storage-persistence-with-an-app-setting)
-* [App Settings are injected into your app as environment variables at runtime](App-Settings-are-injected-into-your-app-as-environment-variables-at-runtime)
-* [All containers have 2GB Ram assigned by default but you can configure this setting](All-containers-have-2GB-Ram-assigned-by-default-but-you-can-configure-this-setting)
+* [You can enable and disable storage persistence with an app setting](#You-can-enable-and-disable-storage-persistence-with-an-app-setting)
+* [App Settings are injected into your app as environment variables at runtime](#App-Settings-are-injected-into-your-app-as-environment-variables-at-runtime)
+* [All containers have 2GB Ram assigned by default but you can configure this setting](#All-containers-have-2GB-Ram-assigned-by-default-but-you-can-configure-this-setting)
 
 ## Troubleshooting
 
-* [If your site doesn't start, check the Docker log](If-your-site-doesn't-start,-check-the-Docker-log)
-* [You can discover and download the latest Docker logs using Kudu](You-can-discover-and-download-the-latest-Docker-logs-using-Kudu)
-* [You can view the most recent entries in your Docker log in the Azure Portal](You-can-view-the-most-recent-entries-in-your-Docker-log-in-the-Azure-Portal)
-* [Your container must respond to an HTTP ping](Your-container-must-respond-to-an-HTTP-ping)
+* [If your site doesn't start, check the Docker log](#If-your-site-doesn't-start,-check-the-Docker-log)
+* [You can discover and download the latest Docker logs using Kudu](#You-can-discover-and-download-the-latest-Docker-logs-using-Kudu)
+* [You can view the most recent entries in your Docker log in the Azure Portal](#You-can-view-the-most-recent-entries-in-your-Docker-log-in-the-Azure-Portal)
+* [Your container must respond to an HTTP ping](#Your-container-must-respond-to-an-HTTP-ping)
 
 ## Best Practices
 
-* [Don't install components using Win RM Powershell Session as they won't persist](Don't-install-components-using-Win-RM-Powershell-Session-as-they-won't-persist)
-* [You should not have SSL support within your container](You-should-not-have-SSL-support-within-your-container)
-* [You can only expose one port to the outside world](You-can-only-expose-one-port-to-the-outside-world)
+* [Don't install components using Win RM Powershell Session as they won't persist](#Don't-install-components-using-Win-RM-Powershell-Session-as-they-won't-persist)
+* [You should not have SSL support within your container](#You-should-not-have-SSL-support-within-your-container)
+* [You can only expose one port to the outside world](#You-can-only-expose-one-port-to-the-outside-world)
 
 ### General Information
 
