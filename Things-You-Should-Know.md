@@ -16,14 +16,14 @@
 
 ## Troubleshooting
 
-* [If your site does not start-then-check the Docker log](#if-your-site-does-not-start-then-check-the-docker-log)
+* [If your site does not start then check the Docker log](#if-your-site-does-not-start-then-check-the-docker-log)
 * [You can discover and download the latest Docker logs using Kudu](#you-can-discover-and-download-the-latest-docker-logs-using-kudu)
 * [You can view the most recent entries in your Docker log in the Azure Portal](#you-can-view-the-most-recent-entries-in-your-docker-log-in-the-azure-portal)
 * [Your container must respond to an HTTP ping](#your-container-must-respond-to-an-http-ping)
 
 ## Best Practices
 
-* [Do not install components using Win RM PowerShell Session as they won't persist](#do not-install-components-using-win-rm-powershell-session-as-they-won't-persist)
+* [Do not install components using Win RM PowerShell Session as they will not persist](#do not-install-components-using-win-rm-powershell-session-as-they-will-not-persist)
 * [You should not have SSL support within your container](#you-should-not-have-ssl-support-within-your-container)
 * [You can only expose one port to the outside world](#you-can-only-expose-one-port-to-the-outside-world)
 
@@ -120,7 +120,7 @@ As I've already said, we will wait a certain amount of time for your container t
 
 ## Best Practices
 
-### Don not install components using Win RM PowerShell Session as they won't persist
+### Don not install components using Win RM PowerShell Session as they will not persist
 
 You can connect, via PowerShell, to your app container using Win-RM and install components. However, when your site is restarted, anything that you install will be gone. Why is that? That's the way Docker works. When your site starts, we run your Docker image and create a Docker container. Your app runs inside of that container, and the file system contains only what is in the Docker image. If your Docker image doesn't install a particular component, it won't be there when your container starts.
 
