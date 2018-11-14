@@ -1,4 +1,4 @@
-## General Information
+# General Information
 
 * [If a feature is disabled in the portal, it's not enabled for Windows Containers based apps](#if-a-feature-is-disabled-in-the-portal,-it's-not-enabled-for-windows-containers-based-apps)
 * [If you don't see a feature you want, you can request the feature](#if-you-don't-see-a-feature-you-want,-you-can-request-the-feature)
@@ -27,31 +27,31 @@
 * [You should not have SSL support within your container](#you-should-not-have-ssl-support-within-your-container)
 * [You can only expose one port to the outside world](#you-can-only-expose-one-port-to-the-outside-world)
 
-### General Information
+## General Information
 
-####If a feature is disabled in the portal, it's not enabled for Windows Container base Apps
+### If a feature is disabled in the portal, it's not enabled for Windows Container base Apps
 
 Azure App Service has a rich feature-set, but not all of those features are currently available for apps deployed in Windows Containers. We're working on adding new features all the time, and once new features are added, they'll be enabled on the menu in the Azure portal. If the menu item for a particular feature is disabled (greyed out) in the menu for your Windows Container based apps, it's simply because we haven't enabled that feature yet.
 
-####If you don't see a feature you want, you can request the feature
+### If you don't see a feature you want, you can request the feature
 
 If you want a feature that isn't currently available, please feel free to request the feature in our [Web Apps Feedback forum](http://aka.ms/webapps-uservoice). Please make sure to put "[Windows Container]" in the title so that we'll know it applies to Windows Container support.
 
-### Deployment
+## Deployment
 
-####If you change your Docker container, it may take a few minutes for it to take effect
+### If you change your Docker container, it may take a few minutes for it to take effect
 
-####If you change your Docker container settings to point to a new container and then click Save, it may take a minute or so before you'll see the new container when you browse to your site. While the new container is being pulled and started, we will continue to serve requests to your site using the old container. Only when the new container is started and ready to receive requests will we start sending requests to it.
+If you change your Docker container settings to point to a new container and then click Save, it may take a minute or so before you'll see the new container when you browse to your site. While the new container is being pulled and started, we will continue to serve requests to your site using the old container. Only when the new container is started and ready to receive requests will we start sending requests to it.
 
-####Container images are stored on disk unless a worker change happens
+### Container images are stored on disk unless a worker change happens
 
 The first time you use a custom Docker image, we will do a "docker pull" and pull all layers. These layers are stored on disk just as if you were using Docker on-premises. When we do a "docker pull" after a site restart, we will only pull layers that have changed. If there have been no changes, we will simply use existing layers on the local disk.
 
 If you change workers for any reason, however, we will have to pull down all layers again. Your worker will change if you scale up/down or if you scale out to add additional workers. There are also rare cases where your worker may change without a scale operation, but these cases are uncommon.
 
-### Configuration
+## Configuration
 
-####You can enable and disable storage persistence with an app setting.
+### You can enable and disable storage persistence with an app setting.
 
 You can use an app setting called WEBSITES_ENABLE_APP_SERVICE_STORAGE to control whether or not the /home directory of your app is mapped to Azure Storage. If you need files to be persisted in scale operations or across restarts, you should add this app setting and set it to "true". If you don't require file persistence, you can set this app setting to false.
 
@@ -63,17 +63,17 @@ Note: If App Service Storage is not enabled, any files written into the /home fo
 
 Even if storage persistence is disabled, the /home directory will be mapped to Azure Storage in the Kudu (Advanced Tools). That way, the /home/LogFiles directory will persist between restarts and scale out operations in the Kudu container. 
 
-####App Settings are injected into your app as environment variables at runtime.
+### App Settings are injected into your app as environment variables at runtime.
 
 If you need to set an environment variable for your application, simply add an App Setting in the Azure portal. When your app runs, we will inject the app setting into the process as an environment variable automatically.
 
-####All containers have 2GB Ram assigned by default but you can configure this setting
+### All containers have 2GB Ram assigned by default but you can configure this setting
 
 By default all Windows Containers deployed in Azure App Service are limited to 2GB RAM.  You can change this value by providing the following setting as an app setting - CONTAINER_MEMORY: defined in MB and must be <= to the total physical memory of the host.
 
-### Troubleshooting
+## Troubleshooting
 
-####If your site doesn't start, check the Docker log
+### If your site doesn't start, check the Docker log
 
 We log useful information into the Docker log that can help you troubleshoot your site when it doesn't start or if it's restarting. We log a lot more than you might be used to seeing in a Docker log, and we will continue to work on making this logging more useful.
 
@@ -90,7 +90,7 @@ tail 2017_09_05_RD*0FA_docker.log
 
 In this example, I'm viewing the Docker log for September 5. Note that I'm also using a wildcard replacement for the machine ID (the RD number) so that I don't have to type all the characters.
 
-####You can discover and download the latest Docker logs using Kudu
+### You can discover and download the latest Docker logs using Kudu
 
 We have an API that allows you to easily see the current Docker log details (such as the filename, etc.) and also download the current Docker logs in Zip format.
 
@@ -106,7 +106,7 @@ https://[sitename].scm.azurewebsites.net/api/logs/docker/zip
 
 You can also click the link in Advanced Tools (Kudu) to download your latest Docker logs in Zip format.
 
-####You can view the most recent entries in your Docker log in the Azure Portal
+### You can view the most recent entries in your Docker log in the Azure Portal
 
 To make it easier to see what's going on with your Docker container, we show you the latest entries in the Docker log in the Azure portal. Simply click on Container Settings in the portal menu and you'll see the Docker log as shown in the figure below.
 
@@ -114,13 +114,13 @@ Viewing the Docker Log
 
 You can click the Copy button to copy the Docker log. You can also download the full Docker log by clicking on Download Logs.
 
-####Your container must respond to an HTTP ping
+### Your container must respond to an HTTP ping
 
 As I've already said, we will wait a certain amount of time for your container to start before we consider it be a failed start. In order for us to consider a container to be successfully started, the container must start and it must respond to an HTTP ping. If the container starts but does not respond to a ping, we will eventually log an event in the Docker log saying that it didn't start.
 
-###Best Practices
+## Best Practices
 
-####Don't install components using Win RM PowerShell Session as they won't persist
+### Don't install components using Win RM PowerShell Session as they won't persist
 
 You can connect, via PowerShell, to your app container using Win-RM and install components. However, when your site is restarted, anything that you install will be gone. Why is that? That's the way Docker works. When your site starts, we run your Docker image and create a Docker container. Your app runs inside of that container, and the file system contains only what is in the Docker image. If your Docker image doesn't install a particular component, it won't be there when your container starts.
 
