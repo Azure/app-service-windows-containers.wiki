@@ -1,7 +1,8 @@
 [Home](Home)
 
 ***
-[Frequently Asked Questions](FAQ)
+[Frequently Asked Questions](frequently-asked-questions)
+[Things You Should Know](things-you-should-know)
 
 ***
 
