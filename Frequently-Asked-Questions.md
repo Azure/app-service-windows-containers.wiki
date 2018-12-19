@@ -1,6 +1,6 @@
 1. Are there plans to roll this feature out to additional regions?
 
-As we expand the public preview capacity additional regions will be added to those that are currently available (West US, East US, West Europe, East Europe, East Asia and East Australia), post preview availability will be expanded to all regions
+As we expand the public preview capacity additional regions will be added to those that are currently available (West US, East US, West Europe, North Europe, East Asia and East Australia), post preview availability will be expanded to all regions
 
 2. Is Windows Containers support available in App Service Environments (ASE)?
 
