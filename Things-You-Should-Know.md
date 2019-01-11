@@ -2,6 +2,7 @@
 
 * [If a feature is disabled in the portal then it is not enabled for Windows Containers based apps](#if-a-feature-is-disabled-in-the-portal-then-it-is-not-enabled-for-windows-container-base-apps)
 * [If you don't see a feature you want then you can request the feature](#if-you-do-not-see-a-feature-you-want-then-you-can-request-the-feature)
+* [Available Resources per App Service Plan SKU](#available-resources-per-app-service-plan-sku)
 
 ## Deployment
 
@@ -36,6 +37,16 @@ Azure App Service has a rich feature-set, but not all of those features are curr
 ### If you do not see a feature you want then you can request the feature
 
 If you want a feature that isn't currently available, please feel free to request the feature in our [Web Apps Feedback forum](http://aka.ms/webapps-uservoice). Please make sure to put "[Windows Container]" in the title so that we'll know it applies to Windows Container support.
+
+### Available Resources per App Service Plan SKU
+
+Windows Containers are deployed onto the local SSD Storage in each instance within the App Service Plan.  Below is a table of the maximum available storage and addressable memory per SKU.  To gain more storage you can scale up the App Service Plan.
+
+| App Service Plan SKU Code | Maximum Available Disk | Maximum Addressable Memory |
+|---------------------------|------------------------|----------------------------|
+| PC2                       | 19 GB                  | 6.5  GB                    |
+| PC3                       | 60 GB                  | 13.5 GB                    |
+| PC4                       | 79 GB                  | 29   GB                    |
 
 ## Deployment
 
