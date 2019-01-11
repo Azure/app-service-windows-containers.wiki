@@ -40,7 +40,7 @@ If you want a feature that isn't currently available, please feel free to reques
 
 ### Available Resources per App Service Plan SKU
 
-Windows Containers are deployed onto the local SSD Storage in each instance within the App Service Plan.  Below is a table of the maximum available storage and addressable memory per SKU.  To gain more storage you can scale up the App Service Plan.
+Windows Containers are deployed onto the local SSD Storage in each instance within the App Service Plan.  Below is a table of the maximum available storage and addressable memory per SKU.  [Each container by default is deployed configured to address 2GB of Memory, but you can change this setting](#all-containers-have-2gb-ram-assigned-by-default-but-you-can-configure-this-setting).  To gain more overall memory or storage you can scale up the App Service Plan.
 
 | App Service Plan SKU Code | Maximum Available Disk | Maximum Addressable Memory |
 |---------------------------|------------------------|----------------------------|
