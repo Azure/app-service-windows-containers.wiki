@@ -7,6 +7,8 @@
 
 [Deploy an existing .Net Web App to App Service using a Windows Container](Deploy-an-existing-.Net-Web-App-to-App-Service-using-a-Windows-Container)
 
+[Serve content from Azure Files share](Serve-content-from-Azure-Files)
+
 ***
 ## Recipes
 
