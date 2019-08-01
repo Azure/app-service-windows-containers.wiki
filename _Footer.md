@@ -20,7 +20,7 @@
 
 [.Net Application using a custom font](https://github.com/Azure/app-service-windows-containers/tree/master/Recipes/Custom-fonts)
 
-[.Net 3.5 Application which connects to a MSMQ Server](https://github.com/Azure/app-service-windows-containers/tree/master/master/Recipes/MSMQ-Sample)
+[.Net 3.5 Application which connects to a MSMQ Server](https://github.com/Azure/app-service-windows-containers/tree/master/Recipes/MSMQ-Sample)
 
 ***
 
