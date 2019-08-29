@@ -13,7 +13,7 @@
 
 * [You can enable and disable storage persistence with an app setting](#you-can-enable-and-disable-storage-persistence-with-an-app-setting)
 * [App Settings are injected into your app as environment variables at runtime](#app-settings-are-injected-into-your-app-as-environment-variables-at-runtime)
-* [All containers have 2GB Ram assigned by default but you can configure this setting](#all-containers-have-2gb-ram-assigned-by-default-but-you-can-configure-this-setting)
+* [All containers have 1GB Ram assigned by default but you can configure this setting](#all-containers-have-1gb-ram-assigned-by-default-but-you-can-configure-this-setting)
 
 ## Troubleshooting
 
@@ -78,9 +78,9 @@ Even if storage persistence is disabled, the /home directory will be mapped to A
 
 If you need to set an environment variable for your application, simply add an App Setting in the Azure portal. When your app runs, we will inject the app setting into the process as an environment variable automatically.
 
-### All containers have 2GB Ram assigned by default but you can configure this setting
+### All containers have 1GB Ram assigned by default but you can configure this setting
 
-By default all Windows Containers deployed in Azure App Service are limited to 2GB RAM.  You can change this value by providing the following setting as an app setting - CONTAINER_MEMORY: defined in MB and must be <= to the total physical memory of the host.
+By default all Windows Containers deployed in Azure App Service are limited to 1GB RAM.  You can change this value by providing the following setting as an app setting - CONTAINER_MEMORY: defined in MB and must be <= to the total physical memory of the host.
 
 ## Troubleshooting
 
