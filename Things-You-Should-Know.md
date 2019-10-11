@@ -22,6 +22,7 @@
 * [You can view the most recent entries in your Docker log in the Azure Portal](#you-can-view-the-most-recent-entries-in-your-docker-log-in-the-azure-portal)
 * [Your container must respond to an HTTP ping](#your-container-must-respond-to-an-http-ping)
 
+
 ## Best Practices
 
 * [Do not install components using Win RM PowerShell Session as they will not persist](#do-not-install-components-using-win-rm-powershell-session-as-they-will-not-persist)
@@ -128,6 +129,22 @@ You can click the Copy button to copy the Docker log. You can also download the 
 ### Your container must respond to an HTTP ping
 
 As I've already said, we will wait a certain amount of time for your container to start before we consider it be a failed start. In order for us to consider a container to be successfully started, the container must start and it must respond to an HTTP ping. If the container starts but does not respond to a ping, we will eventually log an event in the Docker log saying that it didn't start.
+
+If your application is memory/resource intensive it is likely that the container might not be able to respond within these parameters.
+
+We introduced some application settings which you can set on your app which will enable you to control the actions when availability checks fail:
+
+CONTAINER_AVAILABILITY_CHECK_MODE=Repair	
+
+The platform checks for availability and stops and restart the container after 3 consecutive availability checks (default)
+
+CONTAINER_AVAILABILITY_CHECK_MODE=ReportOnly	
+
+The platform checks for availability and reports (in the logs) the container after 3 consecutive availability checks (default). The platform doesn’t stop/restart the container
+
+CONTAINER_AVAILABILITY_CHECK_MODE=Off	
+
+The platform doesn’t check for availability
 
 ## Best Practices
 
