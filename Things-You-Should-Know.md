@@ -14,6 +14,7 @@
 * [You can enable and disable storage persistence with an app setting](#you-can-enable-and-disable-storage-persistence-with-an-app-setting)
 * [App Settings are injected into your app as environment variables at runtime](#app-settings-are-injected-into-your-app-as-environment-variables-at-runtime)
 * [All containers have 1GB Ram assigned by default but you can configure this setting](#all-containers-have-1gb-ram-assigned-by-default-but-you-can-configure-this-setting)
+* [Reducing the number of Cores used by your container](#reducing-the-number-of-Cores-used-by-your-container)
 
 ## Troubleshooting
 
@@ -82,6 +83,18 @@ If you need to set an environment variable for your application, simply add an A
 ### All containers have 1GB Ram assigned by default but you can configure this setting
 
 By default all Windows Containers deployed in Azure App Service are limited to 1GB RAM.  You can change this value by providing the following setting as an app setting - CONTAINER_MEMORY: defined in MB and must be <= to the total physical memory of the host.
+
+### Reducing the number of Cores used by your container
+
+Using Application Settings in your configuration blade, you are able to reduce the number of cores used per container.  This enables you to take advantage of scenarios like allocating resources to appropriate slots as you may want to reduce the number of cores used in your staging slot in comparison to your production slot.  
+
+By default, the Windows Containers run with all available cores for your chosen App Service Plan SKU.  
+If you want to reduce the number of cores used by your container, you can do so by using the CONTAINER_CPU_CORES attribute in your Application Settings and setting the preferred number as your value.   Save the new App Setting and verify your adjusted number by going to the Kudu Console (https://<site-name>.scm.azurewebsites.net) and typing in the following commands using powershell.  Each command will output a number.
+
+- Get-ComputerInfo | ft CsNumberOfLogicalProcessors
+- Get-ComputerInfo | ft CsNumberOfProcessors
+
+The number of logical processors shown is the number of enabled processors for a system, which doesn't include the disabled processors.  If the computer system has two physical processors each container two logical processors, then the CsNumberOfProcessors is 2 and the CsNumberOfLogicalProcessors is 4.  The processors may be multicore or hyperthreading processors.  Information on how many cores are available per SKU can be found [here](https://azure.microsoft.com/en-us/pricing/details/app-service/windows/). 
 
 ## Troubleshooting
 
