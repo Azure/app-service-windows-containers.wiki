@@ -88,11 +88,13 @@ By default all Windows Containers deployed in Azure App Service are limited to 1
 
 Using Application Settings in your configuration blade, you are able to reduce the number of cores used per container.  This enables you to take advantage of scenarios like allocating resources to appropriate slots as you may want to reduce the number of cores used in your staging slot in comparison to your production slot.  
 
-By default, the Windows Containers run with all available cores for your chosen App Service Plan SKU.  
-If you want to reduce the number of cores used by your container, you can do so by using the CONTAINER_CPU_CORES attribute in your Application Settings and setting the preferred number as your value.   Save the new App Setting and verify your adjusted number by going to the Kudu Console (https://<site-name>.scm.azurewebsites.net) and typing in the following commands using powershell.  Each command will output a number.
+*NOTE: Updating your app setting without a manual restart may trigger your application to restart automatically causing minimal downtime.  Use best practice here and change the app setting in a staging slot before you swap it to production.*  
 
-- Get-ComputerInfo | ft CsNumberOfLogicalProcessors
-- Get-ComputerInfo | ft CsNumberOfProcessors
+By default, the Windows Containers run with all available cores for your chosen App Service Plan SKU.  
+If you want to reduce the number of cores used by your container, you can do so by using the CONTAINER_CPU_CORES attribute in your Application Settings and setting the preferred number as your value.  Save the new App Setting and restart your application.  Verify your adjusted number by going to the Kudu Console (https://<site-name>.scm.azurewebsites.net) and typing in the following commands using powershell.  Each command will output a number.
+
+- *Get-ComputerInfo | ft CsNumberOfLogicalProcessors*
+- *Get-ComputerInfo | ft CsNumberOfProcessors*
 
 The number of logical processors shown is the number of enabled processors for a system, which doesn't include the disabled processors.  If the computer system has two physical processors each container two logical processors, then the CsNumberOfProcessors is 2 and the CsNumberOfLogicalProcessors is 4.  The processors may be multicore or hyperthreading processors.  Information on how many cores are available per SKU can be found [here](https://azure.microsoft.com/en-us/pricing/details/app-service/windows/). 
 
