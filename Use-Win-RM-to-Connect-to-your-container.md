@@ -2,7 +2,7 @@
 
 You can make use of Win-RM to connect to your windows container on Azure App Service, without having to pre-configure your container, in order to manage or troubleshoot their application.
 
-> **Warning**: Win-RM must be a part of your base image.  Win-RM is not included in Windows Nano Server base images.
+> **Warning**: Win-RM must be a part of your base image to work.  Win-RM is not included in Windows Nano Server base images.
 
 ## Enable Windows Remote Management in the Azure Portal
 
