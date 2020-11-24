@@ -167,21 +167,29 @@ The platform doesn’t check for availability
 As you examine your logs, you might find errors like:
 
 Container fails to start with a Docker API error. For example:
+```
 21/11/2020 00:10:43.954 ERROR - Site: my-windows-container-site - [8ca444ad9cca68451c0aa3f39909d60d1cd9e424955910fb43dfe9c7c67b64c3] - Docker client error. Failed to start container. Container: 8ca444ad9cca68451c0aa3f39909d60d1cd9e424955910fb43dfe9c7c67b64c3. StatusCode: InternalServerError. Message: Docker API responded with status code=InternalServerError, response={"message":"container 8ca444ad9cca68451c0aa3f39909d60d1cd9e424955910fb43dfe9c7c67b64c3 encountered an error during hcsshim::System::Start: context deadline exceeded"}
+```
 
 Container fails to start with a Compute System error, for example:
+```
 20/11/2020 05:22:46.269 ERROR - Site: my-windows-container-site - Unable to start container. Error message: Modify Compute System failed.
+```
 
 Error when configuring container:
+```
 20/11/2020 05:19:59.870 INFO - Site: my-windows-container-site - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - CONTAINER_SKIP_CONFIGURATION app setting is set to 0
 20/11/2020 05:19:59.870 INFO - Site: my-windows-container-site - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Configuring container
 20/11/2020 05:19:59.870 INFO - Site: my-windows-container-site - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Call configure container utility
 20/11/2020 05:19:59.925 ERROR - Site: my-windows-container-site - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Error configuring container
+```
 
 Container exits by itself immediately with no evident error:
+```
 20/11/2020 05:19:59.926 INFO - Site: app-PartnerIntegrationService-PROD - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Container has started.
 20/11/2020 05:20:20.967 INFO - Site: app-PartnerIntegrationService-PROD - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Container has exited
 20/11/2020 05:20:20.968 ERROR - Site: app-PartnerIntegrationService-PROD - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Container was not ready because it has been cancelled or exited
+```
 
 If your container starts succesfully when trying locally, but fails to start when hosted in App Service for Windows Containers, you can try the following suggestions. Keep in mind that your local environment has many differences when compared to App Service (for example: the underlying Operating System, network conditions, etc.):
 
