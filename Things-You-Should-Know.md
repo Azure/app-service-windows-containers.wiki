@@ -22,6 +22,7 @@
 * [You can discover and download the latest Docker logs using Kudu](#you-can-discover-and-download-the-latest-docker-logs-using-kudu)
 * [You can view the most recent entries in your Docker log in the Azure Portal](#you-can-view-the-most-recent-entries-in-your-docker-log-in-the-azure-portal)
 * [Your container must respond to an HTTP ping](#your-container-must-respond-to-an-http-ping)
+* [Your container starts when testing locally but immediately exits or fails to start on App Service](#your-container-starts-when-testing-locally-but-immediately-exits-or-fails-to-start-on-App-Service)
 
 
 ## Best Practices
@@ -161,6 +162,69 @@ CONTAINER_AVAILABILITY_CHECK_MODE=Off
 
 The platform doesn’t check for availability
 
+### Your container starts when testing locally but immediately exits or fails to start on App Service
+
+As you examine your logs, you might find errors like:
+
+Container fails to start with a Docker API error. For example:
+```
+21/11/2020 00:10:43.954 ERROR - Site: my-windows-container-site - [8ca444ad9cca68451c0aa3f39909d60d1cd9e424955910fb43dfe9c7c67b64c3] - Docker client error. Failed to start container. Container: 8ca444ad9cca68451c0aa3f39909d60d1cd9e424955910fb43dfe9c7c67b64c3. StatusCode: InternalServerError. Message: Docker API responded with status code=InternalServerError, response={"message":"container 8ca444ad9cca68451c0aa3f39909d60d1cd9e424955910fb43dfe9c7c67b64c3 encountered an error during hcsshim::System::Start: context deadline exceeded"}
+```
+
+Container fails to start with a Compute System error, for example:
+```
+20/11/2020 05:22:46.269 ERROR - Site: my-windows-container-site - Unable to start container. Error message: Modify Compute System failed.
+```
+
+Error when configuring container:
+```
+20/11/2020 05:19:59.870 INFO - Site: my-windows-container-site - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - CONTAINER_SKIP_CONFIGURATION app setting is set to 0
+20/11/2020 05:19:59.870 INFO - Site: my-windows-container-site - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Configuring container
+20/11/2020 05:19:59.870 INFO - Site: my-windows-container-site - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Call configure container utility
+20/11/2020 05:19:59.925 ERROR - Site: my-windows-container-site - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Error configuring container
+```
+
+Container exits by itself immediately with no evident error:
+```
+20/11/2020 05:19:59.926 INFO - Site: app-PartnerIntegrationService-PROD - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Container has started.
+20/11/2020 05:20:20.967 INFO - Site: app-PartnerIntegrationService-PROD - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Container has exited
+20/11/2020 05:20:20.968 ERROR - Site: app-PartnerIntegrationService-PROD - [871adc6c257238d53361f530c3f312cbac92ef17e1d3a424c4b1a9959af6e57a] - Container was not ready because it has been cancelled or exited
+```
+
+If your container starts succesfully when trying locally, but fails to start when hosted in App Service for Windows Containers, you can try the following suggestions. Keep in mind that your local environment has many differences when compared to App Service (for example: the underlying Operating System, network conditions, etc.):
+
+1. Make sure your container responds to HTTP requests on port 80 (or the port specified by the `WEBSITE_PORT` app setting. If the `WEBSITE_PORT` is app setting is not present, port 80 is assumed). See [Your container must respond to an HTTP ping](#your-container-must-respond-to-an-http-ping).
+
+2. Make sure that port 80 (or the port specified by the `WEBSITE_PORT` app setting) is exposed in your dockerfile (for example: `EXPOSE 80`).
+
+3. Indicate to the platform to skip container configuration by setting the `CONTAINER_SKIP_CONFIGURATION` app setting to 1 (`CONTAINER_SKIP_CONFIGURATION=1`). App Service configures containers to enable certain features like Azure Monitor logging as part of the container start up. By setting `CONTAINER_SKIP_CONFIGURATION=1` will not attempt such configuration thus discarding any potential issue there.
+
+4. Make sure your application has a **global Try/Catch block** in the entry point. Any unhandled exception that bubble all the way up to your entrypoint (for example, `Program.cs` in a dotnetcore app) will crash the program and cause the container to exit without showing any errors or logs.
+
+5. Make sure you **log all exceptions** as part of global your Try/Catch block. Also, make sure you **give enough time for logging** before exiting the entry point (this is especially important when using a remote/asynchronous logging mechanism like App Insights)
+
+6. When running locally, make sure you are running your containers using the `--isolation=hyperv` flag as part of your `docker run` command
+
+7. As an ultimate troubleshooting technique, try starting your container with a "safe" entrypoint, which will allow you to discard any potential issue outside of your application code. For example, you could create an `init_container.cmd` file with the following contents and use it as an entry point:
+
+```
+:Do
+
+    WaitFor SomethingThatIsNeverHappening /t 60 2>nul
+
+GoTo Do
+```
+
+And then use it as the entrypoint of your container in your dockerfile:
+
+```
+ENTRYPOINT ["C:\\app\\init_container.cmd"]
+```
+
+When your container starts, you can go to the App Service console (kudu) and manually run your original entry point.
+![Run entrypoint from kudu][1]
+
+
 ## Best Practices
 
 ### Do not install components using Win RM PowerShell Session as they will not persist
@@ -178,3 +242,6 @@ We terminate SSL at the front-ends. That means that SSL requests never get to yo
 Web App for Containers currently allows you to expose only one port to the outside world. That means that your container can only listen for HTTP requests on a single port. Some apps need multiple ports. For example, you might have one port that is used for requests into the app and a separate port that is used for a dashboard or admin portal. As of today, that configuration isn't possible in Web App for Containers.
 
 We will attempt to detect which port to bind to your container, but you can also use the WEBSITES_PORT app setting and configure it with a value for the port you want to bind to your container.
+
+<!--Image references-->
+[1]: ./media/things-you-should-know/run-your-entry-point-from-kudu.png
