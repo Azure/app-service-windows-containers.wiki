@@ -244,4 +244,4 @@ Web App for Containers currently allows you to expose only one port to the outsi
 We will attempt to detect which port to bind to your container, but you can also use the WEBSITES_PORT app setting and configure it with a value for the port you want to bind to your container.
 
 <!--Image references-->
-[1]: ../media/things-you-should-know/run-your-entry-point-from-kudu.PNG
+[1]: ./media/things-you-should-know/run-your-entry-point-from-kudu.PNG
