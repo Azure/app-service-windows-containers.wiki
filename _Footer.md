@@ -7,6 +7,10 @@
 
 [Deploy an existing .Net Web App to App Service using a Windows Container](Deploy-an-existing-.Net-Web-App-to-App-Service-using-a-Windows-Container)
 
+[How to use System Managed Identities to pull Windows Container Image](https://github.com/Azure/app-service-windows-containers/blob/master/HowTo/use_system-assigned_managed_identities.md)
+
+[How to use User Assigned Managed Identities to pull Windows Container Image](https://github.com/Azure/app-service-windows-containers/blob/master/HowTo/use_user-assigned_managed_identities.md)
+
 [Serve content from Azure Files share](Serve-content-from-Azure-Files)
 
 [Use Win-RM to connect to your container](Use-Win-RM-to-Connect-to-your-container)
