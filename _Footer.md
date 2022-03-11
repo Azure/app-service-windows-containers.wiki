@@ -13,8 +13,6 @@
 
 [Serve content from Azure Files share](Serve-content-from-Azure-Files)
 
-[Use Win-RM to connect to your container](Use-Win-RM-to-Connect-to-your-container)
-
 ***
 ## Recipes
 
